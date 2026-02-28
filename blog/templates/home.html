@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- رابط Font Awesome حديث -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-Iv7kJ+l6OG0l3Qs9xV4K5JhZs1Oq2Uq1X+f5Qok5+3d3B8fFq+JzVZpQeLcl7f5CJZfKdzKkUOheBfUdxJx2Rg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- رابط خط جميل من Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<div class="text-center py-20 px-4 font-sans" style="font-family: 'Inter', sans-serif;">
+
+    <h1 class="text-4xl md:text-5xl font-bold mb-6 flex justify-center items-center gap-2">
+        <i class="fa-solid fa-blog"></i> Welcome to My Blog 
+    </h1>
+
+    {% if user.is_authenticated %}
+    <div class="p-6 bg-green-200 dark:bg-green-700 text-green-900 dark:text-green-100 rounded-lg inline-block shadow-md mb-6">
+        <i class="fa-solid fa-user-check mr-2"></i>
+        Hi <span class="font-semibold">{{ user.username }}</span> 
+    </div>
+    {% else %}
+    <div class="p-6 bg-blue-200 dark:bg-blue-700 text-blue-900 dark:text-blue-100 rounded-lg inline-block shadow-md mb-6">
+        <i class="fa-solid fa-user-lock mr-2"></i>
+        You are not logged in
+    </div>
+    {% endif %}
+
+    <!-- أزرار الإنتقال -->
+    <div class="flex justify-center gap-4 mt-6 flex-wrap">
+        <a href="{% url 'post_list' %}" 
+           class="flex items-center gap-2 bg-blue-500 text-white px-6 py-3 rounded-lg hover:bg-blue-600 shadow-md transition">
+           <i class="fa-solid fa-eye"></i> View Posts
+        </a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'create_post' %}" 
+           class="flex items-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 shadow-md transition">
+           <i class="fa-solid fa-plus"></i> Create Post
+        </a>
+        {% else %}
+        <a href="{% url 'login' %}" 
+           class="flex items-center gap-2 bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 shadow-md transition">
+           <i class="fa-solid fa-right-to-bracket"></i> Login
+        </a>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

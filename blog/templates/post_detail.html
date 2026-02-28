@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="max-w-2xl mx-auto bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+
+    <!-- Author -->
+    <div class="flex items-center gap-2 mb-4">
+        <img src="{{ post.author.profile.image.url }}" 
+             class="w-10 h-10 rounded-full object-cover">
+        <span class="font-semibold">{{ post.author.username }}</span>
+    </div>
+
+    <!-- Title -->
+    <h1 class="text-2xl font-bold mb-2">{{ post.title }}</h1>
+
+    <!-- Image -->
+    {% if post.image %}
+    <img src="{{ post.image.url }}" 
+         class="w-full h-64 object-cover rounded mb-4">
+    {% endif %}
+
+    <!-- Full Content -->
+    <p class="text-gray-700 dark:text-gray-300 break-words">
+        {{ post.content }}
+    </p>
+
+    <p class="text-sm text-gray-400 mt-4">
+        {{ post.created_at }}
+    </p>
+
+</div>
+
+{% endblock %}
